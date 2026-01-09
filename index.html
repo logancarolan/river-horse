@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Map Visit Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ My US Visit Map</h1>
+            <p>Click anywhere on the map to add a pin for places you've visited!</p>
+        </header>
+
+        <div class="controls">
+            <button id="clearAll" class="btn btn-danger">Clear All Pins</button>
+            <span class="pin-count">Total Visits: <strong id="pinCount">0</strong></span>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="sidebar">
+            <h2>Visited Places</h2>
+            <div id="pinList"></div>
+        </div>
+    </div>
+
+    <div id="pinModal" class="modal">
+        <div class="modal-content">
+            <h3>Add Visit Details</h3>
+            <form id="pinForm">
+                <label for="placeName">Place Name:</label>
+                <input type="text" id="placeName" required>
+
+                <label for="visitDate">Visit Date (optional):</label>
+                <input type="date" id="visitDate">
+
+                <label for="notes">Notes (optional):</label>
+                <textarea id="notes" rows="3"></textarea>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Save Pin</button>
+                    <button type="button" id="cancelPin" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
