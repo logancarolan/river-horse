@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanCalc Pro - Modern Loan & Amortization Calculator</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <h1>LoanCalc <span class="pro-badge">Pro</span></h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                    <div id="auth-buttons">
+                        <button class="btn btn-ghost" id="login-btn">Login</button>
+                        <button class="btn btn-primary" id="signup-btn">Get Started</button>
+                    </div>
+                    <div id="user-menu" class="user-menu hidden">
+                        <span class="user-email" id="user-email"></span>
+                        <button class="btn btn-ghost btn-sm" id="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Professional Loan Calculator</h2>
+                <p class="hero-subtitle">Calculate payments, generate amortization schedules, and compare loan options with ease.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Accurate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Fast</div>
+                        <div class="stat-label">Instant Results</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Free</div>
+                        <div class="stat-label">To Start</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <!-- Calculator Type Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="payment">Payment Calculator</button>
+                <button class="tab" data-tab="amortization">Amortization Schedule</button>
+                <button class="tab" data-tab="compare">Compare Loans</button>
+                <button class="tab" data-tab="extra">Extra Payments</button>
+            </div>
+
+            <!-- Payment Calculator -->
+            <div class="tab-content active" id="payment-tab">
+                <div class="calculator-card">
+                    <h3 class="card-title">Calculate Monthly Payment</h3>
+                    <form id="payment-form" class="calculator-form">
+                        <div class="form-group">
+                            <label for="payment-principal">Loan Amount</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="payment-principal" placeholder="250000" step="1000" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="payment-rate">Interest Rate</label>
+                                <div class="input-with-suffix">
+                                    <input type="number" id="payment-rate" placeholder="5.5" step="0.1" required>
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="payment-term">Loan Term</label>
+                                <div class="input-with-suffix">
+                                    <input type="number" id="payment-term" placeholder="360" step="1" required>
+                                    <span class="input-suffix">months</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">Calculate Payment</button>
+                    </form>
+                    <div id="payment-result" class="result-card hidden">
+                        <div class="result-header">
+                            <h4>Monthly Payment</h4>
+                        </div>
+                        <div class="result-value" id="payment-value">$0.00</div>
+                        <div class="result-details" id="payment-details"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Amortization Schedule -->
+            <div class="tab-content" id="amortization-tab">
+                <div class="calculator-card">
+                    <h3 class="card-title">Generate Amortization Schedule</h3>
+                    <form id="amortization-form" class="calculator-form">
+                        <div class="form-group">
+                            <label for="amort-principal">Loan Amount</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="amort-principal" placeholder="250000" step="1000" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amort-rate">Interest Rate</label>
+                                <div class="input-with-suffix">
+                                    <input type="number" id="amort-rate" placeholder="5.5" step="0.1" required>
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="amort-term">Loan Term</label>
+                                <div class="input-with-suffix">
+                                    <input type="number" id="amort-term" placeholder="360" step="1" required>
+                                    <span class="input-suffix">months</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="amort-start-date">Start Date (optional)</label>
+                            <input type="date" id="amort-start-date">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">Generate Schedule</button>
+                            <button type="button" class="btn btn-secondary" id="save-amortization">Save & Share</button>
+                        </div>
+                    </form>
+                    <div id="amortization-result" class="result-card hidden">
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <div class="summary-label">Monthly Payment</div>
+                                <div class="summary-value" id="amort-monthly"></div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-label">Total Payments</div>
+                                <div class="summary-value" id="amort-payments"></div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-label">Total Interest</div>
+                                <div class="summary-value" id="amort-interest"></div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-label">Total Paid</div>
+                                <div class="summary-value" id="amort-total"></div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="amortization-chart"></canvas>
+                        </div>
+                        <div class="table-container">
+                            <table class="amortization-table" id="amortization-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Date</th>
+                                        <th>Payment</th>
+                                        <th>Principal</th>
+                                        <th>Interest</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="amortization-tbody"></tbody>
+                            </table>
+                        </div>
+                        <button class="btn btn-primary" id="export-pdf">Export PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compare Loans -->
+            <div class="tab-content" id="compare-tab">
+                <div class="calculator-card">
+                    <h3 class="card-title">Compare Loan Options</h3>
+                    <div id="loan-comparisons">
+                        <div class="loan-comparison-item" data-loan-index="0">
+                            <h4>Option 1</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Loan Amount</label>
+                                    <div class="input-with-prefix">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" class="compare-principal" placeholder="250000" step="1000">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Interest Rate</label>
+                                    <div class="input-with-suffix">
+                                        <input type="number" class="compare-rate" placeholder="5.5" step="0.1">
+                                        <span class="input-suffix">%</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Term (months)</label>
+                                    <input type="number" class="compare-term" placeholder="360" step="1">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="loan-comparison-item" data-loan-index="1">
+                            <h4>Option 2</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Loan Amount</label>
+                                    <div class="input-with-prefix">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" class="compare-principal" placeholder="250000" step="1000">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Interest Rate</label>
+                                    <div class="input-with-suffix">
+                                        <input type="number" class="compare-rate" placeholder="6.0" step="0.1">
+                                        <span class="input-suffix">%</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Term (months)</label>
+                                    <input type="number" class="compare-term" placeholder="360" step="1">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="add-loan-option">+ Add Option</button>
+                    <button class="btn btn-primary btn-lg" id="compare-loans-btn">Compare Loans</button>
+                    <div id="comparison-result" class="result-card hidden">
+                        <div id="comparison-table"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Payments -->
+            <div class="tab-content" id="extra-tab">
+                <div class="calculator-card">
+                    <h3 class="card-title">Calculate Extra Payment Impact</h3>
+                    <form id="extra-form" class="calculator-form">
+                        <div class="form-group">
+                            <label for="extra-principal">Loan Amount</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="extra-principal" placeholder="250000" step="1000" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="extra-rate">Interest Rate</label>
+                                <div class="input-with-suffix">
+                                    <input type="number" id="extra-rate" placeholder="5.5" step="0.1" required>
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="extra-term">Loan Term</label>
+                                <div class="input-with-suffix">
+                                    <input type="number" id="extra-term" placeholder="360" step="1" required>
+                                    <span class="input-suffix">months</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="extra-payment">Extra Monthly Payment</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="extra-payment" placeholder="200" step="10" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">Calculate Savings</button>
+                    </form>
+                    <div id="extra-result" class="result-card hidden">
+                        <div class="comparison-grid">
+                            <div class="comparison-column">
+                                <h4>Standard Payment</h4>
+                                <div class="comparison-stat">
+                                    <div class="comparison-label">Total Interest</div>
+                                    <div class="comparison-value" id="extra-standard-interest"></div>
+                                </div>
+                                <div class="comparison-stat">
+                                    <div class="comparison-label">Payoff Time</div>
+                                    <div class="comparison-value" id="extra-standard-time"></div>
+                                </div>
+                            </div>
+                            <div class="comparison-column highlight">
+                                <h4>With Extra Payments</h4>
+                                <div class="comparison-stat">
+                                    <div class="comparison-label">Total Interest</div>
+                                    <div class="comparison-value" id="extra-accelerated-interest"></div>
+                                </div>
+                                <div class="comparison-stat">
+                                    <div class="comparison-label">Payoff Time</div>
+                                    <div class="comparison-value" id="extra-accelerated-time"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="savings-summary">
+                            <h4>Your Savings</h4>
+                            <div class="savings-grid">
+                                <div class="savings-item">
+                                    <div class="savings-label">Interest Saved</div>
+                                    <div class="savings-value" id="extra-interest-saved"></div>
+                                </div>
+                                <div class="savings-item">
+                                    <div class="savings-label">Time Saved</div>
+                                    <div class="savings-value" id="extra-time-saved"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle">Choose the plan that works for you</p>
+            <div class="pricing-grid" id="pricing-grid">
+                <!-- Pricing cards will be dynamically inserted -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">Everything You Need</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Comprehensive Calculations</h3>
+                    <p>Monthly payments, amortization schedules, loan comparisons, and more</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Professional Reports</h3>
+                    <p>Export beautiful PDF reports for clients and stakeholders</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Save & Share</h3>
+                    <p>Save calculations and share them with unique links</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Instant calculations with real-time updates</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is encrypted and never shared</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works perfectly on all devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>LoanCalc Pro</h3>
+                    <p>Professional loan calculations made simple</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LoanCalc Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2 id="auth-modal-title">Welcome Back</h2>
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="auth-email">Email</label>
+                        <input type="email" id="auth-email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Password</label>
+                        <input type="password" id="auth-password" placeholder="••••••••" required>
+                    </div>
+                    <div id="auth-error" class="error-message hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="auth-submit">Login</button>
+                </form>
+                <div class="auth-toggle">
+                    <span id="auth-toggle-text">Don't have an account?</span>
+                    <button class="btn-link" id="auth-toggle-btn">Sign up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
