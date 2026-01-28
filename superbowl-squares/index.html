@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <title>Super Bowl Squares</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Super Bowl Squares</h1>
+            <p class="subtitle">Click a square to claim it, then watch the game!</p>
+        </header>
+
+        <div class="game-setup" id="gameSetup">
+            <h2>Game Setup</h2>
+            <div class="team-inputs">
+                <div class="team-input">
+                    <label for="team1Name">Team 1 (Column Headers):</label>
+                    <input type="text" id="team1Name" maxlength="30" placeholder="e.g., Kansas City Chiefs">
+                </div>
+                <div class="team-input">
+                    <label for="team2Name">Team 2 (Row Headers):</label>
+                    <input type="text" id="team2Name" maxlength="30" placeholder="e.g., San Francisco 49ers">
+                </div>
+            </div>
+            <div class="setup-actions">
+                <button id="saveTeamsBtn" class="btn btn-primary">Save Team Names</button>
+            </div>
+        </div>
+
+        <div class="admin-controls" id="adminControls">
+            <h2>Admin Controls</h2>
+            <div class="admin-buttons">
+                <button id="generateNumbersBtn" class="btn btn-warning" title="Randomly assign numbers 0-9 to rows and columns">
+                    Generate Numbers
+                </button>
+                <button id="lockBoardBtn" class="btn btn-danger" title="Lock the board to prevent further changes">
+                    Lock Board
+                </button>
+                <button id="unlockBoardBtn" class="btn btn-success hidden" title="Unlock the board to allow changes">
+                    Unlock Board
+                </button>
+                <button id="resetGameBtn" class="btn btn-secondary" title="Reset the entire game">
+                    Reset Game
+                </button>
+                <button id="exportGameBtn" class="btn btn-info" title="Export game data">
+                    Export Data
+                </button>
+            </div>
+            <div class="board-status">
+                <span id="boardStatus" class="status-unlocked">Board Status: Open for entries</span>
+                <span id="squareCount">Squares claimed: 0/100</span>
+            </div>
+        </div>
+
+        <div class="score-entry" id="scoreEntry">
+            <h2>Score Entry</h2>
+            <div class="quarters">
+                <div class="quarter">
+                    <label>Q1</label>
+                    <div class="score-inputs">
+                        <input type="number" id="q1Team1" min="0" max="99" placeholder="0" aria-label="Quarter 1 Team 1 Score">
+                        <span>-</span>
+                        <input type="number" id="q1Team2" min="0" max="99" placeholder="0" aria-label="Quarter 1 Team 2 Score">
+                    </div>
+                </div>
+                <div class="quarter">
+                    <label>Q2</label>
+                    <div class="score-inputs">
+                        <input type="number" id="q2Team1" min="0" max="99" placeholder="0" aria-label="Quarter 2 Team 1 Score">
+                        <span>-</span>
+                        <input type="number" id="q2Team2" min="0" max="99" placeholder="0" aria-label="Quarter 2 Team 2 Score">
+                    </div>
+                </div>
+                <div class="quarter">
+                    <label>Q3</label>
+                    <div class="score-inputs">
+                        <input type="number" id="q3Team1" min="0" max="99" placeholder="0" aria-label="Quarter 3 Team 1 Score">
+                        <span>-</span>
+                        <input type="number" id="q3Team2" min="0" max="99" placeholder="0" aria-label="Quarter 3 Team 2 Score">
+                    </div>
+                </div>
+                <div class="quarter">
+                    <label>Final</label>
+                    <div class="score-inputs">
+                        <input type="number" id="q4Team1" min="0" max="99" placeholder="0" aria-label="Final Team 1 Score">
+                        <span>-</span>
+                        <input type="number" id="q4Team2" min="0" max="99" placeholder="0" aria-label="Final Team 2 Score">
+                    </div>
+                </div>
+            </div>
+            <button id="updateScoresBtn" class="btn btn-primary">Update Scores & Highlight Winners</button>
+        </div>
+
+        <div class="grid-container">
+            <div class="team-label team1-label" id="team1Label">Team 1</div>
+            <div class="grid-wrapper">
+                <div class="team-label team2-label" id="team2Label">Team 2</div>
+                <div class="squares-grid" id="squaresGrid">
+                    <!-- Grid will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="winners-section" id="winnersSection">
+            <h2>Winners</h2>
+            <div class="winners-list" id="winnersList">
+                <p class="no-winners">Enter scores above to see winners</p>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-color available"></span>
+                    <span>Available</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color claimed"></span>
+                    <span>Claimed</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color winner-q1"></span>
+                    <span>Q1 Winner</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color winner-q2"></span>
+                    <span>Q2 Winner</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color winner-q3"></span>
+                    <span>Q3 Winner</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color winner-final"></span>
+                    <span>Final Winner</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for claiming squares -->
+    <div class="modal" id="claimModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <h2>Claim This Square</h2>
+            <form id="claimForm">
+                <div class="form-group">
+                    <label for="playerName">Your Name:</label>
+                    <input type="text" id="playerName" maxlength="20" required
+                           pattern="[A-Za-z0-9\s\-_']+"
+                           title="Letters, numbers, spaces, hyphens, underscores, and apostrophes only"
+                           autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="playerInitials">Initials (displayed on grid):</label>
+                    <input type="text" id="playerInitials" maxlength="3" required
+                           pattern="[A-Za-z0-9]+"
+                           title="Letters and numbers only"
+                           autocomplete="off">
+                </div>
+                <input type="hidden" id="selectedRow">
+                <input type="hidden" id="selectedCol">
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Claim Square</button>
+                    <button type="button" class="btn btn-secondary" id="cancelClaimBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <h2 id="confirmTitle">Confirm Action</h2>
+            <p id="confirmMessage"></p>
+            <div class="form-actions">
+                <button class="btn btn-danger" id="confirmYesBtn">Yes</button>
+                <button class="btn btn-secondary" id="confirmNoBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Super Bowl Squares - For entertainment purposes only</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

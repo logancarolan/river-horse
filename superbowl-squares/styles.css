@@ -1,0 +1,780 @@
+/**
+ * Super Bowl Squares - Styles
+ * A responsive, accessible design for Super Bowl Squares
+ */
+
+/* ============================================
+   CSS Variables / Theme
+   ============================================ */
+:root {
+    --primary-color: #1a5f2a;
+    --primary-dark: #0d3d17;
+    --primary-light: #2d8a3f;
+    --secondary-color: #8b4513;
+    --accent-gold: #ffd700;
+    --accent-silver: #c0c0c0;
+
+    --bg-color: #f5f5f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #666666;
+    --border-color: #dddddd;
+
+    --winner-q1: #4caf50;
+    --winner-q2: #2196f3;
+    --winner-q3: #ff9800;
+    --winner-final: #9c27b0;
+
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+
+    --grid-cell-size: 50px;
+    --border-radius: 8px;
+    --transition-speed: 0.2s;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    min-height: 100vh;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+header {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header .subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* ============================================
+   Cards / Sections
+   ============================================ */
+.game-setup,
+.admin-controls,
+.score-entry,
+.winners-section,
+.legend {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.game-setup h2,
+.admin-controls h2,
+.score-entry h2,
+.winners-section h2,
+.legend h3 {
+    margin: 0 0 15px 0;
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+/* ============================================
+   Team Setup
+   ============================================ */
+.team-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.team-input label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.team-input input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color var(--transition-speed);
+}
+
+.team-input input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.setup-actions {
+    text-align: right;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.btn:focus {
+    outline: 3px solid rgba(0, 0, 0, 0.2);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background: #545b62;
+}
+
+.btn-warning {
+    background: var(--warning-color);
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background: #e0a800;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+.btn-info {
+    background: var(--info-color);
+    color: #ffffff;
+}
+
+.btn-info:hover {
+    background: #138496;
+}
+
+/* ============================================
+   Admin Controls
+   ============================================ */
+.admin-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.board-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.status-unlocked {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.status-locked {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================
+   Score Entry
+   ============================================ */
+.quarters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.quarter {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.quarter label {
+    display: block;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.score-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.score-inputs input {
+    width: 60px;
+    padding: 8px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.score-inputs input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.score-inputs span {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   Grid Container
+   ============================================ */
+.grid-container {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+}
+
+.team-label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--primary-dark);
+    text-align: center;
+    padding: 10px;
+}
+
+.team1-label {
+    margin-bottom: 10px;
+}
+
+.grid-wrapper {
+    display: flex;
+    align-items: flex-start;
+}
+
+.team2-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    padding: 10px;
+    margin-right: 10px;
+}
+
+.squares-grid {
+    display: inline-block;
+    border: 3px solid var(--primary-dark);
+    border-radius: 4px;
+    background: var(--primary-dark);
+}
+
+.grid-row {
+    display: flex;
+}
+
+.grid-cell {
+    width: var(--grid-cell-size);
+    height: var(--grid-cell-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    transition: all var(--transition-speed);
+}
+
+.corner-cell {
+    background: var(--primary-dark);
+}
+
+.header-cell {
+    background: var(--primary-color);
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.header-cell.not-assigned {
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+.square-cell.available {
+    cursor: pointer;
+    background: #f0fff0;
+}
+
+.square-cell.available:hover {
+    background: #c8f7c8;
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.square-cell.claimed {
+    background: #e3f2fd;
+    color: var(--text-color);
+    cursor: default;
+}
+
+/* Winner highlights */
+.square-cell.winner-q1 {
+    background: var(--winner-q1);
+    color: #ffffff;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.square-cell.winner-q2 {
+    background: var(--winner-q2);
+    color: #ffffff;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.square-cell.winner-q3 {
+    background: var(--winner-q3);
+    color: #ffffff;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.square-cell.winner-final {
+    background: var(--winner-final);
+    color: #ffffff;
+    animation: pulse 1s ease-in-out infinite;
+    box-shadow: 0 0 15px var(--winner-final);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ============================================
+   Winners Section
+   ============================================ */
+.winners-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.no-winners {
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+    grid-column: 1 / -1;
+}
+
+.winner-card {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.winner-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.winner-card .winner-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.winner-card .winner-score {
+    font-size: 0.85rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.winner-card.winner-q1 {
+    background: var(--winner-q1);
+}
+
+.winner-card.winner-q2 {
+    background: var(--winner-q2);
+}
+
+.winner-card.winner-q3 {
+    background: var(--winner-q3);
+}
+
+.winner-card.winner-final {
+    background: linear-gradient(135deg, var(--winner-final) 0%, #7b1fa2 100%);
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+}
+
+/* ============================================
+   Legend
+   ============================================ */
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.legend-color.available {
+    background: #f0fff0;
+}
+
+.legend-color.claimed {
+    background: #e3f2fd;
+}
+
+.legend-color.winner-q1 {
+    background: var(--winner-q1);
+}
+
+.legend-color.winner-q2 {
+    background: var(--winner-q2);
+}
+
+.legend-color.winner-q3 {
+    background: var(--winner-q3);
+}
+
+.legend-color.winner-final {
+    background: var(--winner-final);
+}
+
+/* ============================================
+   Modals
+   ============================================ */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    max-width: 400px;
+    width: 100%;
+    position: relative;
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    margin: 0 0 20px 0;
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: var(--text-color);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color var(--transition-speed);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#confirmMessage {
+    color: var(--text-color);
+    margin: 0 0 15px 0;
+    line-height: 1.6;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+    :root {
+        --grid-cell-size: 40px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .admin-buttons {
+        flex-direction: column;
+    }
+
+    .admin-buttons .btn {
+        width: 100%;
+    }
+
+    .quarters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team2-label {
+        display: none;
+    }
+
+    .winner-card .winner-score {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --grid-cell-size: 32px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .game-setup,
+    .admin-controls,
+    .score-entry,
+    .winners-section,
+    .legend,
+    .grid-container {
+        padding: 15px;
+    }
+
+    .grid-cell {
+        font-size: 0.7rem;
+    }
+
+    .quarters {
+        grid-template-columns: 1fr;
+    }
+
+    .board-status {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .legend-items {
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+    body {
+        background: #ffffff;
+    }
+
+    .admin-controls,
+    .game-setup,
+    .score-entry,
+    footer {
+        display: none;
+    }
+
+    .modal {
+        display: none !important;
+    }
+
+    .grid-container {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+
+    .square-cell.winner-q1,
+    .square-cell.winner-q2,
+    .square-cell.winner-q3,
+    .square-cell.winner-final {
+        animation: none;
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* High contrast focus states */
+:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Screen reader only content */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
